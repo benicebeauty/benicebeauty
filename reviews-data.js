@@ -18,7 +18,7 @@ window.BN_REVIEWS = {
     fresha: {
       name: "Fresha",
       rating: 5.0,
-      count: 656,
+      count: 678,
       url: "https://www.fresha.com/en-GB/a/be-nice-beauty-london-152-new-cavendish-street-cf2kha14?reviews=true"
     },
 

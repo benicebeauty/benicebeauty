@@ -644,7 +644,7 @@
         link.rel = "noopener noreferrer";
         link.setAttribute("aria-label", ariaLabel);
 
-        const arrow = reviewElement("span", "", "↗");
+        const arrow = reviewElement("span", "", "\u2197\uFE0E");
         arrow.setAttribute("aria-hidden", "true");
 
         link.append(arrow);
@@ -1413,10 +1413,25 @@
           });
         });
 
-        function indexFromHash() {
-          return categories.indexOf(
-            window.location.hash.slice(1).toLowerCase()
-          );
+        function treatmentFromHash() {
+          const target = document.getElementById(window.location.hash.slice(1));
+          return target?.matches(".bn-catalog .bn-treatment") ? target : null;
+        }
+
+        function indexFromHash(treatment) {
+          if (treatment) return panels.indexOf(treatment.closest(".bn-panel"));
+          return categories.indexOf(window.location.hash.slice(1).toLowerCase());
+        }
+
+        function positionTreatment(treatment) {
+          treatment.classList.add("is-visible");
+          treatment.focus({ preventScroll: true });
+          const tabsHeight = tabList.closest(".bn-tabs-bar")?.offsetHeight ?? 0;
+          const top = treatment.getBoundingClientRect().top + window.scrollY;
+          window.scrollTo({
+            top: Math.max(0, top - headerHeight() - tabsHeight - 24),
+            behavior: "instant"
+          });
         }
 
         document.querySelectorAll(
@@ -1441,151 +1456,29 @@
         });
 
         window.addEventListener("hashchange", () => {
-          const index = indexFromHash();
+          const treatment = treatmentFromHash();
+          const index = indexFromHash(treatment);
           if (index === -1) return;
 
           activateTab(index, {
             focus: Boolean(
-              catalog &&
+              !treatment && catalog &&
               catalog.contains(document.activeElement)
             ),
-            scroll: true
+            scroll: !treatment
           });
+          if (treatment) positionTreatment(treatment);
         });
 
-        const initialIndex = indexFromHash();
-
+        const initialTreatment = treatmentFromHash();
+        const initialIndex = indexFromHash(initialTreatment);
         activateTab(initialIndex === -1 ? 0 : initialIndex);
-
-        /* if (initialIndex !== -1) {
-          const positionCategory = () => {
-            requestAnimationFrame(scrollToCatalog);
-          };
-
-          if (document.readyState === "complete") {
-            positionCategory();
-          } else {
-            window.addEventListener(
-              "load",
-              positionCategory,
-              { once: true }
-            );
-          }
-        } */
+        if (initialTreatment) {
+          requestAnimationFrame(() => positionTreatment(initialTreatment));
+        }
       }
     }
 
-    /* ==========================================
-       REVIEWS SLIDER
-    ========================================== */
-
-    const reviewsSlider = document.querySelector(
-      ".reviews-slider"
-    );
-
-    if (reviewsSlider) {
-      const slides = Array.from(
-        reviewsSlider.querySelectorAll(".review-slide")
-      );
-
-      const previous = reviewsSlider.querySelector(
-        ".review-prev"
-      );
-
-      const next = reviewsSlider.querySelector(
-        ".review-next"
-      );
-
-      const counter = reviewsSlider.querySelector(
-        ".review-current"
-      );
-
-      if (slides.length && previous && next && counter) {
-        let currentReview = 0;
-        let autoplay;
-        let pointerInside = false;
-
-        function showReview(index) {
-          currentReview =
-            (index + slides.length) % slides.length;
-
-          slides.forEach((slide, position) => {
-            slide.classList.toggle(
-              "active",
-              position === currentReview
-            );
-          });
-
-          counter.textContent = String(
-            currentReview + 1
-          ).padStart(2, "0");
-        }
-
-        function stopAutoplay() {
-          window.clearInterval(autoplay);
-        }
-
-        function startAutoplay() {
-          stopAutoplay();
-
-          if (
-            reducedMotion.matches ||
-            pointerInside ||
-            reviewsSlider.contains(document.activeElement) ||
-            document.hidden ||
-            slides.length < 2
-          ) {
-            return;
-          }
-
-          autoplay = window.setInterval(() => {
-            showReview(currentReview + 1);
-          }, 6000);
-        }
-
-        next.addEventListener("click", () => {
-          showReview(currentReview + 1);
-          startAutoplay();
-        });
-
-        previous.addEventListener("click", () => {
-          showReview(currentReview - 1);
-          startAutoplay();
-        });
-
-        reviewsSlider.addEventListener("mouseenter", () => {
-          pointerInside = true;
-          stopAutoplay();
-        });
-
-        reviewsSlider.addEventListener("mouseleave", () => {
-          pointerInside = false;
-          startAutoplay();
-        });
-
-        reviewsSlider.addEventListener(
-          "focusin",
-          stopAutoplay
-        );
-
-        reviewsSlider.addEventListener("focusout", () => {
-          window.setTimeout(startAutoplay, 0);
-        });
-
-        reducedMotion.addEventListener(
-          "change",
-          startAutoplay
-        );
-
-        document.addEventListener(
-          "visibilitychange",
-          startAutoplay
-        );
-
-        showReview(0);
-        startAutoplay();
-      }
-    }
   }
 
   if (document.readyState === "loading") {

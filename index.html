@@ -50,7 +50,13 @@
         "@id": "https://benicebeauty.co.uk/#salon",
         "name": "Be Nice Beauty",
         "url": "https://benicebeauty.co.uk/",
-        "description": "Beauty salon in Fitzrovia, London, offering personalised facials, aesthetic treatments, Laser Hair Removal and waxing.",
+        "description": "Beauty salon in Fitzrovia, London, offering personalised facials, aesthetic treatments, laser hair removal and waxing.",
+        "image": {
+          "@type": "ImageObject",
+          "url": "https://benicebeauty.co.uk/images/salon-room-interior.webp",
+          "width": 1631,
+          "height": 964
+        },
         "telephone": "+447532800146",
         "email": "info@benicebeauty.co.uk",
         "address": {
@@ -103,7 +109,7 @@
   <meta property="og:image:alt" content="The treatment room at Be Nice Beauty in Fitzrovia, London">
 </head>
 
-<body>
+<body class="home-page">
 
   <!-- =========================================
        HEADER
@@ -503,7 +509,7 @@
               smoother, clearer and refreshed.
             </p>
 
-            <a href="/treatments.html#facial">
+            <a href="/treatments.html#deep-cleansing">
               Discover treatment <span>→</span>
             </a>
           </div>
@@ -525,7 +531,7 @@
               and acne scars.
             </p>
 
-            <a href="/treatments.html#aesthetic">
+            <a href="/treatments.html#microneedling">
               Discover treatment <span>→</span>
             </a>
           </div>
@@ -538,7 +544,7 @@
         </article>
 
 
-        <!-- 03 LASER -->
+        <!-- 03 FACIALS -->
         <article class="featured-item featured-item--three reveal">
 
           <div class="featured-image">
@@ -557,7 +563,7 @@
               complexion.
             </p>
 
-            <a href="/treatments.html#facial">
+            <a href="/treatments.html#hydrofacial">
               Discover treatment <span>→</span>
             </a>
           </div>
@@ -577,107 +583,43 @@
      CLIENT REVIEWS
 ========================================== -->
 
-    <section class="reviews-section">
-
+    <section class="reviews-section" aria-labelledby="home-reviews-title">
       <div class="reviews-container">
+        <h2 id="home-reviews-title" class="reviews-heading reveal">What our <em>clients say.</em></h2>
 
-        <div class="reviews-heading reveal">
-          <p class="reviews-eyebrow">Client Love</p>
+        <div class="reviews-grid">
+          <figure class="review-card reveal">
+            <div class="review-stars" role="img" aria-label="5 out of 5 stars">★★★★★</div>
+            <blockquote>“Lovely facial! Relaxing and gave me the glow I was looking for.”</blockquote>
+            <figcaption class="review-author">
+              <span class="review-name">Alexandra K</span>
+              <span class="review-source">Fresha review</span>
+            </figcaption>
+          </figure>
 
-          <h2>
-            What our<br>
-            <em>clients say.</em>
-          </h2>
+          <figure class="review-card reveal reveal-delay-1">
+            <div class="review-stars" role="img" aria-label="5 out of 5 stars">★★★★★</div>
+            <blockquote>“Amazing facial, felt very personalised to my specific skin problems. Thank you very much”</blockquote>
+            <figcaption class="review-author">
+              <span class="review-name">Rose Vivienne G</span>
+              <span class="review-source">Fresha review</span>
+            </figcaption>
+          </figure>
+
+          <figure class="review-card reveal reveal-delay-2">
+            <div class="review-stars" role="img" aria-label="5 out of 5 stars">★★★★★</div>
+            <blockquote>“Friendly, professional and a great facial as always!!”</blockquote>
+            <figcaption class="review-author">
+              <span class="review-name">Keith B</span>
+              <span class="review-source">Fresha review</span>
+            </figcaption>
+          </figure>
         </div>
 
-
-        <div class="reviews-slider reveal reveal-delay-1">
-
-          <!-- decorative quotation mark -->
-          <span class="reviews-quote-mark" aria-hidden="true">“</span>
-
-
-          <!-- REVIEW 01 -->
-          <article class="review-slide active">
-
-            <div class="review-stars" aria-label="5 out of 5 stars">
-              ★ ★ ★ ★ ★
-            </div>
-
-            <blockquote>
-              “Lovely facial! Relaxing and gave me the glow I was looking for.”
-            </blockquote>
-
-            <div class="review-author">
-              <p class="review-name">Alexandra K</p>
-              <p class="review-treatment">Fresha review</p>
-            </div>
-
-          </article>
-
-
-          <!-- REVIEW 02 -->
-          <article class="review-slide">
-
-            <div class="review-stars" aria-label="5 out of 5 stars">
-              ★ ★ ★ ★ ★
-            </div>
-
-            <blockquote>
-              “Amazing facial, felt very personalised to my specific skin problems.
-              Thank you very much”
-            </blockquote>
-
-            <div class="review-author">
-              <p class="review-name">Rose Vivienne G</p>
-              <p class="review-treatment">Fresha review</p>
-            </div>
-
-          </article>
-
-
-          <!-- REVIEW 03 -->
-          <article class="review-slide">
-
-            <div class="review-stars" aria-label="5 out of 5 stars">
-              ★ ★ ★ ★ ★
-            </div>
-
-            <blockquote>
-              “Honestly, my facials with Edit are always 10/10. She is friendly
-              and so good at what she does, that I feel comfortable enough
-              to truly relax because I know I'm in safe hands!!!”
-            </blockquote>
-
-            <div class="review-author">
-              <p class="review-name">Cynthia G</p>
-              <p class="review-treatment">Fresha review</p>
-            </div>
-
-          </article>
-          <!-- NAVIGATION -->
-          <div class="reviews-navigation">
-
-            <button class="review-arrow review-prev" type="button" aria-label="Previous review">
-              ←
-            </button>
-
-            <span class="review-counter">
-              <span class="review-current">01</span>
-              <span class="review-divider">/</span>
-              <span>03</span>
-            </span>
-
-            <button class="review-arrow review-next" type="button" aria-label="Next review">
-              →
-            </button>
-
-          </div>
-
-        </div>
-
+        <a href="/reviews.html" class="reviews-more-link">
+          Read more client reviews <span aria-hidden="true">→</span>
+        </a>
       </div>
-
     </section>
 
 
@@ -736,7 +678,7 @@
             <div class="bn-home-faq-content">
               <p class="bn-home-faq-answer">
 
-                Of course. If you’re unsure where to start, get in touch with Edit to discuss your skin concerns and
+                Of course. If you’re unsure where to start, get in touch with Edith to discuss your skin concerns and
                 what you’d like to achieve. She’ll help you explore suitable options and let you know whether a
                 consultation is needed before booking.
               </p>
@@ -746,14 +688,14 @@
           <details class="bn-home-faq-item reveal" name="bn-home-faq">
             <summary class="bn-home-faq-question">
               <span class="bn-home-faq-number" aria-hidden="true">03</span>
-              <h3>Will my treatment always be with Edit?</h3>
+              <h3>Will my treatment always be with Edith?</h3>
               <span class="bn-home-faq-toggle" aria-hidden="true"></span>
             </summary>
 
             <div class="bn-home-faq-content">
               <p class="bn-home-faq-answer">
 
-                Yes. Every treatment at Be Nice Beauty is carried out by Edit, so you’ll see the same dedicated
+                Yes. Every treatment at Be Nice Beauty is carried out by Edith, so you’ll see the same dedicated
                 practitioner each time. This continuity allows her to get to know your preferences and provide care
                 tailored to you.
               </p>
@@ -770,7 +712,7 @@
             <div class="bn-home-faq-content">
               <p class="bn-home-faq-answer">
 
-                Some treatments require a consultation before your first appointment so Edit can assess suitability and
+                Some treatments require a consultation before your first appointment so Edith can assess suitability and
                 discuss what to expect. A patch test may also be needed for certain services. Please check the treatment
                 information or contact us before booking if you’re unsure.
               </p>
@@ -788,7 +730,7 @@
               <p class="bn-home-faq-answer">
 
                 Preparation depends on the treatment you’ve chosen. Please check any instructions provided with your
-                booking, and contact us if anything is unclear. At your first visit, Edit will discuss your goals and
+                booking, and contact us if anything is unclear. At your first visit, Edith will discuss your goals and
                 any relevant health information before proceeding with your treatment.
               </p>
             </div>
@@ -812,6 +754,32 @@
 
         </div>
       </div>
+    </section>
+
+    <section class="bn-home-gift" aria-labelledby="bn-home-gift-title">
+      <div class="bn-home-gift-inner">
+        <div class="bn-home-gift-copy reveal">
+          <p class="bn-home-gift-label">Something thoughtful</p>
+          <h2 id="bn-home-gift-title">Give them a moment<br><em>that’s just for them.</em></h2>
+          <p>Choose from digital gift cards and selected treatment packages.</p>
+        </div>
+        <a class="bn-home-gift-button"
+          href="https://www.fresha.com/en-GB/a/be-nice-beauty-london-152-new-cavendish-street-cf2kha14/vouchers"
+          target="_blank" rel="noopener noreferrer">
+          Buy a gift voucher <span aria-hidden="true">&nearr;&#xfe0e;</span>
+        </a>
+        <div class="bn-home-gift-art reveal" aria-hidden="true">
+          <div class="bn-home-gift-card">
+            <span class="bn-home-gift-brand">Be Nice Beauty</span>
+            <span class="bn-home-gift-script">Gift Voucher</span>
+          </div>
+        </div>
+      </div>
+      <svg class="bn-home-gift-branch" viewBox="0 0 148 232" fill="none"
+        stroke="currentColor" stroke-width="1.2" aria-hidden="true" focusable="false">
+        <path d="M140 236Q98 156 73 109T12 14"/>
+        <path d="M45 61Q35 37 43 7Q67 25 45 61ZM74 110Q49 78 20 82Q38 105 74 110ZM100 158Q96 128 122 96Q136 124 100 158ZM128 211Q94 173 57 177Q73 208 128 211Z"/>
+      </svg>
     </section>
 
     <section class="booking-cta">
