@@ -313,8 +313,8 @@ window.BN_PRICES = {
 
         "wax-full-arm": {
             name: "Full Arm — Strip Wax",
-            price: 33.25,
-            from: true,
+            price: 35,
+            from: false,
             offer: {
                 discountPercent: 0,
                 startDate: null,
